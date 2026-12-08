@@ -8,8 +8,8 @@ import string
 
 import pytest
 
-from irs_iris_1099da_gate.engine import parse_iris_xml, validate_cusip, validate_dti, validate_tin
-from irs_iris_1099da_gate.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
+from iris_1099da.engine import parse_iris_xml, validate_cusip, validate_dti, validate_tin
+from iris_1099da.mcp_server import MAX_MESSAGE_BYTES, serve_stdio
 
 
 def test_fuzz_malformed_xml_never_crashes_unhandled() -> None:

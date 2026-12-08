@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from irs_iris_1099da_gate.engine import (
+from iris_1099da.engine import (
     compute_cusip_check_digit,
     compute_dti_check_char,
     parse_iris_xml,
@@ -19,8 +19,8 @@ from irs_iris_1099da_gate.engine import (
     validate_transmission,
     verify_receipt,
 )
-from irs_iris_1099da_gate.license_guard import LicenseError, check_license, require_license
-from irs_iris_1099da_gate.models import Form1099DARecord, IrisTransmission
+from iris_1099da.license_guard import LicenseError, check_license, require_license
+from iris_1099da.models import Form1099DARecord, IrisTransmission
 
 
 def _valid_dti() -> str:

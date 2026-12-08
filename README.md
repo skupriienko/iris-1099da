@@ -1,44 +1,47 @@
-# irs-iris-1099da-gate
+# `iris-1099da`
 
-Zero-dependency US **IRS IRIS Publication 5719 / Form 1099-DA** Digital Asset Broker XML & TIN/CUSIP/DTI/Cost-Basis/Gross-Proceeds Reconciliation Gate.
+![Version](https://img.shields.io/badge/version-0.1.1-blue)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/downloads/)
 
-## Features
+**US IRS IRIS Pub 5719 / Form 1099-DA Gate** — Eliminate IRS IRIS Form 1099-DA schema rejections and TIN penalties before tax filing. Validates Pub 5719 XML, TIN/CUSIP/DTI check digits, and cost-basis/gross-proceeds reconciliation.
 
-- **Zero Runtime Dependencies**: Pure Python `>=3.11` standard library (`decimal`, `xml.etree.ElementTree`, `hashlib`, `json`, `hmac`).
-- **7 Deterministic Reconciliation Rules**:
-  1. `RULE-01-TIN-EIN`: Payer EIN (`XX-XXXXXXX`) and Recipient TIN (SSN / ITIN / EIN) format & IRS prefix validation.
-  2. `RULE-02-DTI-CUSIP`: Box 1a asset identifier validation for **ISO 24165 DTI** (9-char check-digit) and **CUSIP** (9-char Mod-10 check-digit).
-  3. `RULE-03-PROCEEDS-BASIS`: Box 1c–1g arithmetic (`units > 0`, `gross_proceeds >= 0`, `cost_basis >= 0`), date ordering (`date_acquired <= date_sold` within `tax_year`), gain/loss reconciliation (`±$0.01`), and holding period (`SHORT` vs `LONG`).
-  4. `RULE-04-COVERED-SECURITY`: Covered vs. non-covered security consistency (`date_acquired`, `cost_basis`, and `basis_reported_to_irs` alignment, 2026-01-01 covered basis effective date).
-  5. `RULE-05-BACKUP-WITHHOLDING`: Box 4 IRC §3406 24% backup withholding reconciliation against `gross_proceeds` and TIN/B-Notice status.
-  6. `RULE-06-IRIS-XML-SCHEMA`: XXE-safe IRS IRIS Pub 5719 XML transmission parsing, header validation, and record-count reconciliation.
-  7. `RULE-07-CANONICAL-RECEIPT`: Deterministic canonical SHA-256 audit receipt generation and verification.
-- **MCP 2026-07-28 Stdio Server**: JSON-RPC 2.0 server (`irs-iris-1099da-gate-mcp`) with 4 MiB payload guard and 5 domain tools.
+## Why This Exists
 
-## CLI Usage
+Digital asset brokers face IRS IRIS transmission rejections and $330+ per-return TIN/math penalties when Form 1099-DA XML files contain invalid CUSIP/DTI check characters, mismatched cost-basis totals, or malformed TINs.
+
+## Quickstart & Verified Examples
+
+Install editable or from source in Python 3.11+:
 
 ```bash
-# Validate an IRS IRIS Form 1099-DA XML or JSON file
-irs-iris-1099da-gate validate path/to/1099da.xml
-
-# Validate a TIN / EIN
-irs-iris-1099da-gate check-tin 12-3456789 --kind EIN
-
-# Validate an ISO 24165 DTI or CUSIP
-irs-iris-1099da-gate check-asset 4H95J0R2X --scheme DTI
-
-# Start MCP stdio server
-irs-iris-1099da-gate-mcp
+pip install -e .
+iris-1099da --help
+python examples/quickstart.py
 ```
 
-## Verification
+Key capabilities:
 
-```bash
-PYTHONPATH=src pytest -W error
-ruff check .
-mypy --strict src
-```
+- **Zero Runtime Python Dependencies:** Runs on Python `>=3.11` standard library.
+- **Deterministic Validation:** Repeatable pass/fail outputs suited for CI/CD gates and pre-flight audits.
+- **MCP Server (`iris-1099da-mcp`):** Exposes deterministic validation tools over stdio MCP.
 
-## Licensing
+## Technical Architecture & Specialist Reference
 
-Open-Core Dual-Contour Model: Apache-2.0 (`LICENSE`) for the core CLI/library, and Common Paper v1.0 (`LICENSE-COMMERCIAL.md`) for commercial enterprise gateway usage.
+See [docs/spec.md](docs/spec.md) for the full technical specification, schema rules, and exit codes.
+
+- `src/iris_1099da/__init__.py`: Public Python API (23 exported symbols).
+- `src/iris_1099da/cli.py`: CLI entrypoint supporting `validate, check-tin, check-asset, verify-receipt` subcommands.
+- `src/iris_1099da/mcp_server.py`: Stdio MCP server entrypoint (`iris-1099da-mcp`).
+- `examples/quickstart.py`: Runnable end-to-end verification script.
+- `tests/`: Unit, integration, property, and mutation/fuzz test suites.
+
+## When NOT to Use
+
+- **Not an IRS IRIS A2A Submitter:** Validates XML and reconciliation rules locally; it does not transmit returns to the IRS IRIS gateway.
+- **Not a Tax Basis Accounting Engine:** Audits generated 1099-DA records rather than computing FIFO/HIFO lot matching from raw exchange trades.
+- **Not Tax Advice:** Technical pre-flight validation does not replace CPA or tax-counsel review.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for irs-iris-1099da-gate."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for iris-1099da."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ import sys
 from decimal import Decimal, InvalidOperation
 from typing import Any, BinaryIO, cast
 
-from irs_iris_1099da_gate.engine import (
+from iris_1099da.engine import (
     BACKUP_WITHHOLDING_RATE,
     ENGINE_VERSION,
     WITHHOLDING_TOLERANCE,
@@ -19,8 +19,8 @@ from irs_iris_1099da_gate.engine import (
     validate_transmission,
     verify_receipt,
 )
-from irs_iris_1099da_gate.license_guard import LicenseError, require_license
-from irs_iris_1099da_gate.models import TINType
+from iris_1099da.license_guard import LicenseError, require_license
+from iris_1099da.models import TINType
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB frame guard
@@ -215,7 +215,7 @@ def handle_jsonrpc_request(request: dict[str, Any]) -> dict[str, Any] | None:
                 "protocolVersion": MCP_PROTOCOL_VERSION,
                 "capabilities": {"tools": {"listChanged": False}},
                 "serverInfo": {
-                    "name": "irs-iris-1099da-gate-mcp",
+                    "name": "iris-1099da-mcp",
                     "version": ENGINE_VERSION,
                 },
             },

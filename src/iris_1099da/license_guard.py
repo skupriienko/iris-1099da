@@ -1,4 +1,4 @@
-"""Zero-dependency commercial license guard for irs-iris-1099da-gate."""
+"""Zero-dependency commercial license guard for iris-1099da."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ class LicenseStatus:
 
 def default_license_path() -> Path:
     """Return default user-scoped license key path under Path.home()."""
-    return Path.home() / ".irs-iris-1099da-gate" / "license.key"
+    return Path.home() / ".iris-1099da" / "license.key"
 
 
 def is_valid_license_format(token: str) -> bool:

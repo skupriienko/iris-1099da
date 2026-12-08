@@ -1,6 +1,6 @@
 """IRS IRIS Pub 5719 / Form 1099-DA Digital Asset Broker Reconciliation Gate."""
 
-from irs_iris_1099da_gate.engine import (
+from iris_1099da.engine import (
     ENGINE_VERSION,
     compute_canonical_receipt,
     compute_cusip_check_digit,
@@ -13,13 +13,13 @@ from irs_iris_1099da_gate.engine import (
     validate_transmission,
     verify_receipt,
 )
-from irs_iris_1099da_gate.license_guard import (
+from iris_1099da.license_guard import (
     LicenseError,
     LicenseStatus,
     check_license,
     require_license,
 )
-from irs_iris_1099da_gate.models import (
+from iris_1099da.models import (
     AssetCodeScheme,
     Form1099DARecord,
     GateReport,

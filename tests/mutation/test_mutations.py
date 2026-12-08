@@ -6,14 +6,14 @@ from dataclasses import replace
 from datetime import date
 from decimal import Decimal
 
-from irs_iris_1099da_gate.engine import (
+from iris_1099da.engine import (
     DTI_ALPHABET,
     compute_dti_check_char,
     validate_cusip,
     validate_dti,
     validate_transmission,
 )
-from irs_iris_1099da_gate.models import Form1099DARecord, IrisTransmission
+from iris_1099da.models import Form1099DARecord, IrisTransmission
 
 
 def test_mutation_single_char_dti_always_detected() -> None:

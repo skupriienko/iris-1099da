@@ -1,18 +1,18 @@
 ---
-name: irs-iris-1099da-gate
+name: iris-1099da
 description: Validate US IRS IRIS Pub 5719 Form 1099-DA XML/JSON filings, TIN/EIN, ISO 24165 DTI, CUSIP, cost-basis/proceeds, and backup withholding.
 ---
 
-# irs-iris-1099da-gate Skill
+# iris-1099da Skill
 
 Zero-dependency pre-flight reconciliation gate for US **IRS IRIS Publication 5719 / Form 1099-DA** (Digital Asset Proceeds From Broker Transactions).
 
 ## Commands
 
-- `irs-iris-1099da-gate validate <file>` — Validate XML or JSON 1099-DA transmission and emit JSON report with canonical SHA-256 receipt.
-- `irs-iris-1099da-gate check-tin <tin> --kind EIN|SSN|ITIN|AUTO` — Validate Payer/Recipient TIN format and IRS prefix rules.
-- `irs-iris-1099da-gate check-asset <code > --scheme DTI|CUSIP` — Validate ISO 24165 DTI or CUSIP check digit.
-- `irs-iris-1099da-gate-mcp` — Run MCP 2026-07-28 stdio JSON-RPC 2.0 server (4 MiB frame guard).
+- `iris-1099da validate <file>` — Validate XML or JSON 1099-DA transmission and emit JSON report with canonical SHA-256 receipt.
+- `iris-1099da check-tin <tin> --kind EIN|SSN|ITIN|AUTO` — Validate Payer/Recipient TIN format and IRS prefix rules.
+- `iris-1099da check-asset <code > --scheme DTI|CUSIP` — Validate ISO 24165 DTI or CUSIP check digit.
+- `iris-1099da-mcp` — Run MCP 2026-07-28 stdio JSON-RPC 2.0 server (4 MiB frame guard).
 
 ## Deterministic Rules
 

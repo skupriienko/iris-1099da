@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "irs-iris-1099da-gate"
-version = "0.1.0"
-description = "Zero-dependency US IRS IRIS Pub 5719 / Form 1099-DA Digital Asset Broker XML & TIN/CUSIP/DTI/Cost-Basis/Gross-Proceeds Reconciliation Gate"
+name = "iris-1099da"
+version = "0.1.1"
+description = "Eliminate IRS IRIS Form 1099-DA schema rejections and TIN penalties before tax filing. Validates Pub 5719 XML, TIN/CUSIP/DTI check digits, and cost-basis/gross-proceeds reconciliation."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -50,14 +50,14 @@ dev = [
 ]
 
 [project.scripts]
-irs-iris-1099da-gate = "irs_iris_1099da_gate.cli:main"
-irs-iris-1099da-gate-mcp = "irs_iris_1099da_gate.mcp_server:main"
+iris-1099da = "iris_1099da.cli:main"
+iris-1099da-mcp = "iris_1099da.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-irs_iris_1099da_gate = ["py.typed"]
+iris_1099da = ["py.typed"]
 
 [tool.ruff]
 target-version = "py311"
@@ -75,3 +75,7 @@ warn_unused_configs = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+
+[tool.mutmut]
+paths_to_mutate = ["src/iris_1099da"]
+tests_dir = ["tests"]

@@ -1,4 +1,4 @@
-"""Command-line interface for irs-iris-1099da-gate."""
+"""Command-line interface for iris-1099da."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 from typing import cast
 
-from irs_iris_1099da_gate.engine import (
+from iris_1099da.engine import (
     ENGINE_VERSION,
     parse_iris_json,
     parse_iris_xml,
@@ -18,8 +18,8 @@ from irs_iris_1099da_gate.engine import (
     validate_transmission,
     verify_receipt,
 )
-from irs_iris_1099da_gate.license_guard import LicenseError, require_license
-from irs_iris_1099da_gate.models import TINType
+from iris_1099da.license_guard import LicenseError, require_license
+from iris_1099da.models import TINType
 
 
 def _load_transmission(path: Path, fmt: str) -> object:
@@ -40,7 +40,7 @@ def _load_transmission(path: Path, fmt: str) -> object:
 def build_parser() -> argparse.ArgumentParser:
     """Build the CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="irs-iris-1099da-gate",
+        prog="iris-1099da",
         description="US IRS IRIS Pub 5719 / Form 1099-DA Digital Asset Broker Gate",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {ENGINE_VERSION}")
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "validate":
         try:
             tx = _load_transmission(args.file, args.format)
-            from irs_iris_1099da_gate.models import IrisTransmission
+            from iris_1099da.models import IrisTransmission
 
             report = validate_transmission(cast(IrisTransmission, tx))
         except (OSError, ValueError, json.JSONDecodeError) as exc:
@@ -126,7 +126,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "verify-receipt":
         try:
             tx = _load_transmission(args.file, args.format)
-            from irs_iris_1099da_gate.models import IrisTransmission
+            from iris_1099da.models import IrisTransmission
 
             verified = verify_receipt(cast(IrisTransmission, tx), args.sha256)
         except (OSError, ValueError, json.JSONDecodeError) as exc:

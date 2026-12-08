@@ -6,7 +6,7 @@ import random
 from datetime import date
 from decimal import Decimal
 
-from irs_iris_1099da_gate.engine import (
+from iris_1099da.engine import (
     DTI_ALPHABET,
     compute_cusip_check_digit,
     compute_dti_check_char,
@@ -15,7 +15,7 @@ from irs_iris_1099da_gate.engine import (
     validate_tin,
     validate_transmission,
 )
-from irs_iris_1099da_gate.models import Form1099DARecord, IrisTransmission
+from iris_1099da.models import Form1099DARecord, IrisTransmission
 
 
 def test_property_dti_roundtrip_always_valid() -> None:

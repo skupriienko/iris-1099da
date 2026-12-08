@@ -6,9 +6,9 @@ import io
 import json
 from pathlib import Path
 
-from irs_iris_1099da_gate.cli import main as cli_main
-from irs_iris_1099da_gate.engine import compute_dti_check_char
-from irs_iris_1099da_gate.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from iris_1099da.cli import main as cli_main
+from iris_1099da.engine import compute_dti_check_char
+from iris_1099da.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def _sample_xml() -> str:
