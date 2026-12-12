@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "iris-1099da"
-version = "0.1.1"
+version = "0.1.2"
 description = "Eliminate IRS IRIS Form 1099-DA schema rejections and TIN penalties before tax filing. Validates Pub 5719 XML, TIN/CUSIP/DTI check digits, and cost-basis/gross-proceeds reconciliation."
 readme = "README.md"
 authors = [
@@ -45,8 +45,8 @@ dependencies = []
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0.0",
-  "ruff>=0.4.0",
-  "mypy>=1.10.0"
+  "ruff>=0.11.0",
+  "mypy>=1.14.0"
 ]
 
 [project.scripts]

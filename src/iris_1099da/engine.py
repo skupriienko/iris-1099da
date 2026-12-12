@@ -21,7 +21,7 @@ from iris_1099da.models import (
     ValidationFinding,
 )
 
-ENGINE_VERSION = "0.1.1"
+ENGINE_VERSION = "0.1.2"
 BACKUP_WITHHOLDING_RATE = Decimal("0.24")
 GAIN_LOSS_TOLERANCE = Decimal("0.01")
 WITHHOLDING_TOLERANCE = Decimal("0.02")

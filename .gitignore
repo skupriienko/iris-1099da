@@ -15,3 +15,11 @@ coverage.xml
 *.db
 *.sqlite
 *.sqlite3
+
+*$py.class
+.mutmut-cache
+mutants/
+rust/target/
+target/
+htmlcov/
+venv/
